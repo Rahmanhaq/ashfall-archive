@@ -7,10 +7,11 @@
 *{box-sizing:border-box;margin:0;padding:0;user-select:none}
 body{background:#0b0605;color:#f3e2c7;font-family:Georgia,'Times New Roman',serif;overflow:hidden;height:100vh}
 #wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(900px 500px at 50% 30%,#2a140b,#0b0605 70%)}
-#stage{position:relative;width:1280px;height:480px;flex:none;transform-origin:center center;overflow:hidden;border-radius:10px;box-shadow:0 30px 80px #000,inset 0 0 0 2px #5a3418;background:linear-gradient(180deg,#241109 0%,#180b06 55%,#100705 100%)}
+#stage{position:relative;width:1280px;height:480px;flex:none;transform-origin:center center;overflow:hidden;border-radius:10px;box-shadow:0 30px 80px #000,inset 0 0 0 2px #5a3418;background:linear-gradient(180deg,#33190b 0%,#221008 52%,#170a05 100%)}
 #stage:before{content:"";position:absolute;inset:0;background:
- radial-gradient(420px 200px at 18% 8%,rgba(255,122,26,.20),transparent 70%),
- radial-gradient(520px 240px at 85% 0%,rgba(255,60,20,.14),transparent 70%),
+ radial-gradient(460px 260px at 14% 30%,rgba(255,140,40,.30),transparent 70%),
+ radial-gradient(640px 300px at 82% 22%,rgba(255,80,25,.26),transparent 70%),
+ radial-gradient(900px 220px at 50% 108%,rgba(255,110,20,.20),transparent 70%),
  repeating-linear-gradient(90deg,transparent 0 118px,rgba(0,0,0,.35) 118px 124px);pointer-events:none}
 .shelf{position:absolute;left:0;right:0;height:64px;top:34px;opacity:.5;pointer-events:none;
  background:repeating-linear-gradient(90deg,#3a1c0d 0 14px,#6b2d12 14px 20px,#2c150a 20px 34px,#7a3a16 34px 40px,#40200f 40px 58px,#55260f 58px 66px);border-bottom:6px solid #1c0d06;filter:blur(.4px)}
@@ -20,7 +21,8 @@ body{background:#0b0605;color:#f3e2c7;font-family:Georgia,'Times New Roman',seri
 #topbar b{color:#ffb347;letter-spacing:2px;font-size:16px}
 .pill{background:#2c1608;border:1px solid #7a451c;border-radius:20px;padding:2px 11px;white-space:nowrap}
 .pill i{font-style:normal;color:#ffb347}
-#relics{margin-left:auto;display:flex;gap:5px}
+#relics{margin-left:auto;display:flex;gap:5px;align-items:center}
+#relics:before{content:"RELICS";font-size:10px;letter-spacing:2px;color:#c8a878;margin-right:2px}
 .relic{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe1a8,#b85c14 70%);border:1px solid #ffcf87;display:flex;align-items:center;justify-content:center;font-size:14px;color:#2a1204;cursor:help}
 button{font-family:inherit;cursor:pointer}
 .bigbtn{background:linear-gradient(180deg,#ff8a2a,#c24e08);color:#fff7e8;border:2px solid #ffcf87;border-radius:10px;padding:12px 34px;font-size:21px;letter-spacing:2px;box-shadow:0 6px 22px rgba(255,100,10,.45)}
@@ -33,12 +35,12 @@ button{font-family:inherit;cursor:pointer}
 #cover h1{font-size:60px;letter-spacing:8px;color:#ffe9c4;text-shadow:0 0 34px rgba(255,110,10,.75),0 4px 0 #571f02;line-height:1}
 #cover h1 span{color:#ff8a2a}
 #cover .tag{font-size:21px;font-style:italic;color:#f7c98a;margin:10px 0 4px}
-#cover .feats{font-size:15px;color:#d9b98c;letter-spacing:1px;margin-bottom:20px}
+#cover .feats{font-size:16px;color:#e8cfa4;letter-spacing:1px;margin-bottom:20px;background:rgba(30,14,5,.72);border:1px solid #8a5322;border-radius:22px;padding:6px 20px}
 #cover .feats b{color:#ffb347}
 .ascrow{display:flex;gap:8px;margin:14px 0 4px;align-items:center;font-size:14px;color:#d9b98c}
 .ascbtn{background:#2c1608;border:1px solid #8a5322;color:#f3d9ae;border-radius:6px;padding:5px 13px;font-size:14px}
 .ascbtn.on{background:#c24e08;color:#fff;border-color:#ffcf87}
-.howto{position:absolute;bottom:12px;left:40px;right:40px;font-size:14px;color:#c8a878}
+.howto{position:absolute;bottom:10px;left:150px;right:150px;font-size:15px;color:#e0c294;background:rgba(26,12,4,.78);border:1px solid #6b3a17;border-radius:12px;padding:8px 16px;line-height:1.45}
 .howto b{color:#ffb347}
 .fancard{position:absolute;width:92px;height:132px;border-radius:9px;background:linear-gradient(160deg,#f7e3bc,#e8c98f);border:2px solid #8a5322;box-shadow:0 14px 30px rgba(0,0,0,.6);color:#3a1e08;padding:8px;font-size:12px}
 .fancard .fc-t{font-weight:bold;font-size:13px;text-align:center}
@@ -46,41 +48,41 @@ button{font-family:inherit;cursor:pointer}
 .fancard.burning{box-shadow:0 0 34px 6px rgba(255,110,10,.75),0 14px 30px rgba(0,0,0,.6)}
 /* ---------- battle ---------- */
 #battle{display:none}
-#foes{position:absolute;top:36px;right:30px;display:flex;gap:26px;align-items:flex-end}
-.foe{width:158px;text-align:center;position:relative;transition:transform .12s}
+#foes{position:absolute;top:26px;right:30px;display:flex;gap:26px;align-items:flex-end}
+.foe{width:172px;text-align:center;position:relative;transition:transform .12s}
 .foe.targetable{cursor:pointer}
 .foe.targetable:hover{transform:scale(1.05)}
 .foe.hit{animation:shake .3s}
 @keyframes shake{25%{transform:translateX(-7px)}55%{transform:translateX(6px)}80%{transform:translateX(-3px)}}
-.intent{display:inline-flex;align-items:center;gap:6px;background:#3d0f06;border:2px solid #ff8a2a;color:#ffe1b0;border-radius:20px;padding:4px 15px;font-size:20px;font-weight:bold;box-shadow:0 0 16px rgba(255,110,10,.55);margin-bottom:5px;white-space:nowrap}
+.intent{display:inline-flex;align-items:center;gap:6px;background:#3d0f06;border:2px solid #ff8a2a;color:#ffe1b0;border-radius:20px;padding:5px 17px;font-size:22px;font-weight:bold;box-shadow:0 0 16px rgba(255,110,10,.55);margin-bottom:5px;white-space:nowrap}
 .intent small{font-size:12px;letter-spacing:1px;color:#ffb347}
 .intent.def{background:#12283d;border-color:#5aa7d6;box-shadow:0 0 14px rgba(80,160,220,.45)}
 .intent.buff{background:#2d1240;border-color:#b07ad6;box-shadow:0 0 14px rgba(160,90,220,.45)}
-.foe .art{height:112px;display:flex;align-items:flex-end;justify-content:center;filter:drop-shadow(0 12px 12px rgba(0,0,0,.65))}
+.foe .art{height:116px;display:flex;align-items:flex-end;justify-content:center;filter:drop-shadow(0 12px 12px rgba(0,0,0,.65))}
 .foe .nm{font-size:17px;font-weight:bold;letter-spacing:1px;color:#ffe1b0;margin-top:2px;text-shadow:0 2px 4px #000}
 .hpbar{height:17px;background:#200a05;border:1px solid #8a5322;border-radius:9px;overflow:hidden;position:relative;margin-top:3px}
 .hpbar .fill{height:100%;background:linear-gradient(90deg,#c22e12,#ff7a1a);transition:width .35s}
 .hpbar .txt{position:absolute;inset:0;font-size:12px;line-height:16px;color:#fff;text-shadow:0 1px 2px #000;font-weight:bold}
 .statusrow{display:flex;gap:4px;justify-content:center;margin-top:4px;min-height:20px}
-.st{font-size:12px;border-radius:10px;padding:1px 8px;background:#33150a;border:1px solid #8a5322;color:#ffd9a0}
+.st{font-size:13px;font-weight:bold;border-radius:10px;padding:2px 10px;background:#33150a;border:1px solid #8a5322;color:#ffd9a0}
 .st.bad{border-color:#ff6a3a;color:#ffb59a}.st.good{border-color:#7ac74f;color:#c9f0ae}
-#hero{position:absolute;left:52px;top:78px;width:190px;text-align:center}
-#hero .art{height:126px;display:flex;align-items:flex-end;justify-content:center;filter:drop-shadow(0 12px 12px rgba(0,0,0,.65))}
+#hero{position:absolute;left:44px;top:64px;width:204px;text-align:center}
+#hero .art{height:142px;display:flex;align-items:flex-end;justify-content:center;filter:drop-shadow(0 12px 12px rgba(0,0,0,.65))}
 #hero .nm{font-size:16px;letter-spacing:1px;color:#ffe1b0}
 #blockbadge{position:absolute;left:8px;top:44px;background:#173a56;border:2px solid #5aa7d6;color:#d6efff;border-radius:12px;padding:3px 10px;font-size:16px;font-weight:bold;display:none}
-#ashmeter{position:absolute;left:52px;top:300px;width:190px;text-align:center;font-size:14px;color:#ffb59a}
+#ashmeter{position:absolute;left:44px;top:306px;width:204px;text-align:center;font-size:15px;color:#ffd9a0;background:rgba(40,16,5,.8);border:1px solid #ff6a3a;border-radius:12px;padding:7px 10px}
 #ashmeter .bar{height:12px;background:#200a05;border:1px solid #ff6a3a;border-radius:7px;overflow:hidden;margin-top:3px}
 #ashmeter .fill{height:100%;background:linear-gradient(90deg,#ff3c0a,#ffb347);transition:width .3s}
 #hand{position:absolute;left:386px;right:216px;bottom:4px;height:188px;display:flex;justify-content:center;align-items:flex-end}
-.card{width:126px;height:184px;flex:none;margin:0 1px;border-radius:11px;background:linear-gradient(165deg,#f9e8c4,#ecd096 60%,#dfba7c);border:2px solid #7a451c;color:#381d07;position:relative;cursor:pointer;transition:transform .14s,box-shadow .14s;box-shadow:0 10px 22px rgba(0,0,0,.55);padding:7px 8px}
+.card{width:126px;height:178px;flex:none;margin:0 1px;border-radius:11px;background:linear-gradient(165deg,#f9e8c4,#ecd096 60%,#dfba7c);border:2px solid #7a451c;color:#381d07;position:relative;cursor:pointer;transition:transform .14s,box-shadow .14s;box-shadow:0 10px 22px rgba(0,0,0,.55);padding:7px 8px}
 .card:hover{transform:translateY(-34px) scale(1.07);z-index:20;box-shadow:0 22px 36px rgba(0,0,0,.65),0 0 22px rgba(255,150,40,.55)}
-.card.sel{transform:translateY(-44px) scale(1.09);z-index:21;box-shadow:0 0 0 3px #ff8a2a,0 24px 38px rgba(0,0,0,.7)}
+.card.sel{transform:translateY(-36px) scale(1.05);z-index:21;box-shadow:0 0 0 3px #ff8a2a,0 24px 38px rgba(0,0,0,.7)}
 .card.unplayable{filter:grayscale(.75) brightness(.72)}
 .card .cost{position:absolute;top:-9px;left:-9px;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9b0,#e07b12 72%);border:2px solid #fff0cf;color:#3a1a02;font-weight:bold;font-size:18px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(0,0,0,.5);z-index:2}
 .card .ct{font-weight:bold;font-size:13.5px;text-align:center;line-height:1.12;min-height:33px;padding:0 4px 0 20px}
 .card .ca{height:58px;margin:4px 0;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:34px;color:#fff3da;text-shadow:0 2px 6px #000;border:1px solid rgba(90,50,10,.5)}
 .card .ctype{text-align:center;font-size:10.5px;letter-spacing:2px;color:#7a451c;text-transform:uppercase}
-.card .cx{font-size:12.5px;line-height:1.28;text-align:center;margin-top:3px}
+.card .cx{font-size:13px;line-height:1.28;text-align:center;margin-top:3px}
 .card .cx b{color:#b83a06}
 .card.r-uncommon{border-color:#2e7d9b;box-shadow:0 10px 22px rgba(0,0,0,.55),inset 0 0 0 2px #9fd4e8}
 .card.r-rare{border-color:#b8860b;box-shadow:0 10px 22px rgba(0,0,0,.55),0 0 16px rgba(255,190,40,.65),inset 0 0 0 2px #ffe28a}
@@ -93,10 +95,11 @@ button{font-family:inherit;cursor:pointer}
 #drawpile{left:300px}#discardpile{right:118px;background:repeating-linear-gradient(-45deg,#33200f 0 8px,#402811 8px 16px)}
 #endturn{position:absolute;right:26px;bottom:44px;width:76px;height:76px;border-radius:50%;background:linear-gradient(180deg,#ff8a2a,#b8430a);border:3px solid #ffcf87;color:#fff7e8;font-size:15px;font-weight:bold;letter-spacing:1px;box-shadow:0 0 24px rgba(255,110,10,.6);z-index:15}
 #endturn:hover{filter:brightness(1.18)}
-#hint{position:absolute;top:40px;left:270px;right:470px;text-align:center;font-size:15.5px;color:#ffd9a0;text-shadow:0 2px 4px #000;z-index:12}
+#hint{position:absolute;top:42px;left:262px;right:470px;text-align:center;font-size:16px;color:#ffe1b0;background:rgba(30,14,5,.82);border:1px solid #8a5322;border-radius:14px;padding:7px 14px;z-index:12;line-height:1.4}
 #hint b{color:#ffb347}
-.floaty{position:absolute;font-weight:bold;font-size:27px;color:#ffd23a;text-shadow:0 2px 3px #000,0 0 12px rgba(255,120,10,.8);animation:floatup 1s forwards;pointer-events:none;z-index:40}
+.floaty{position:absolute;font-weight:bold;font-size:30px;color:#ffd23a;text-shadow:0 2px 3px #000,0 0 12px rgba(255,120,10,.8);animation:floatup 1s forwards;pointer-events:none;z-index:40}
 @keyframes floatup{to{transform:translateY(-64px);opacity:0}}
+.floaty.still{animation:none}
 /* ---------- map / panels ---------- */
 #mapscr,#panel{display:none}
 #mapscr h2,#panel h2{text-align:center;font-size:30px;letter-spacing:4px;color:#ffe9c4;margin:12px 0 2px;text-shadow:0 0 20px rgba(255,110,10,.6)}
@@ -109,8 +112,8 @@ button{font-family:inherit;cursor:pointer}
 @keyframes pulse{50%{box-shadow:0 0 28px rgba(255,150,40,1)}}
 .node.done{opacity:.42}.node.cur{border-color:#fff;box-shadow:0 0 0 3px #ff8a2a,0 0 20px rgba(255,150,40,.9)}
 .node.boss{width:62px;height:62px;margin:-31px 0 0 -31px;font-size:30px;border-color:#ff6a3a;background:radial-gradient(circle at 38% 30%,#8a2408,#2c0a04 75%)}
-.nlabel{position:absolute;transform:translateX(-50%);font-size:10.5px;letter-spacing:1px;color:#c8a878;z-index:3;text-transform:uppercase}
-#panel .box{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);width:900px;text-align:center}
+.nlabel{position:absolute;transform:translateX(-50%);font-size:12px;font-weight:bold;letter-spacing:1px;color:#e8cfa4;text-shadow:0 1px 3px #000;z-index:3;text-transform:uppercase}
+#panel .box{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);width:1060px;text-align:center}
 #panel .choices{display:flex;gap:26px;justify-content:center;margin-top:18px}
 #panel .card{margin:0;width:158px;height:220px}
 #panel .card .cx{font-size:13.5px}#panel .card .ca{height:72px}
@@ -153,7 +156,7 @@ button{font-family:inherit;cursor:pointer}
   <div class="pile" id="discardpile"><div class="n" id="discardn">0</div><div class="l">DISCARD</div></div>
   <button id="endturn">END<br>TURN</button>
 </div>
-<div class="screen" id="mapscr"><h2>THE BURNING STACKS</h2><div class="sub">Choose a room — 15 rooms deep, every path ends at the boss. Glowing rooms are open. ⚔ battle · ☠ elite · ♨ rest · ◉ shop · ? event · ★ treasure</div>
+<div class="screen" id="mapscr"><h2>THE BURNING STACKS</h2><div class="sub" id="mapsub">Choose a room — 15 rooms deep, every path ends at the boss. Glowing rooms are open. ⚔ battle · ☠ elite · ♨ rest · ◉ shop · ? event · ★ treasure</div>
   <div id="mapbox"><svg id="mapsvg"></svg><div id="nodes"></div></div></div>
 <div class="screen" id="panel"><div class="box" id="panelbox"></div></div>
 <div id="deckview"><h3 id="decktitle">YOUR DECK</h3><div id="deckgrid"></div>
@@ -287,7 +290,7 @@ const FOES={
 };
 const BOSSES=["censor","binder","archivist"];
 function foeArt(kind,hue,big){
- const s=big?118:104,c=`hsl(${hue},65%,55%)`,d=`hsl(${hue},60%,32%)`,l=`hsl(${hue},80%,75%)`;
+ const s=big?130:118,c=`hsl(${hue},65%,55%)`,d=`hsl(${hue},60%,32%)`,l=`hsl(${hue},80%,75%)`;
  const eyes=`<circle cx="42" cy="46" r="5" fill="#ffe9b0"/><circle cx="62" cy="46" r="5" fill="#ffe9b0"/>`;
  const shapes={
   moth:`<ellipse cx="22" cy="42" rx="24" ry="34" fill="${d}" transform="rotate(-24 22 42)"/><ellipse cx="82" cy="42" rx="24" ry="34" fill="${d}" transform="rotate(24 82 42)"/><ellipse cx="52" cy="58" rx="15" ry="34" fill="${c}"/>${eyes}`,
@@ -304,10 +307,10 @@ function foeArt(kind,hue,big){
   binder:`<rect x="12" y="14" width="80" height="86" rx="7" fill="${d}"/><rect x="22" y="24" width="60" height="66" fill="#f3e2c7"/><circle cx="42" cy="46" r="5" fill="#140a05"/><circle cx="62" cy="46" r="5" fill="#140a05"/><path d="M34 70 Q52 58 70 70" stroke="#b83a06" stroke-width="5" fill="none"/><path d="M12 14 L92 100 M92 14 L12 100" stroke="${c}" stroke-width="4" opacity=".55"/>`,
   archivist:`<path d="M52 4 L88 100 L16 100Z" fill="${d}"/><circle cx="52" cy="38" r="18" fill="${l}"/><circle cx="45" cy="38" r="4" fill="#ff3c0a"/><circle cx="59" cy="38" r="4" fill="#ff3c0a"/><path d="M28 84 Q52 70 76 84" stroke="#ffb347" stroke-width="6" fill="none"/>`,
  };
- return `<svg width="${s}" height="${s}" viewBox="0 0 104 104">${shapes[kind]||shapes.imp}</svg>`;
+ return `<svg width="${s}" height="${s}" viewBox="0 0 104 104"><ellipse cx="52" cy="99" rx="40" ry="6" fill="rgba(0,0,0,.55)"/>${shapes[kind]||shapes.imp}</svg>`;
 }
 function heroArt(){
- return `<svg width="122" height="128" viewBox="0 0 104 110">
+ return `<svg width="140" height="148" viewBox="0 0 104 110">
  <path d="M52 26 L86 106 L18 106Z" fill="#4a2410"/><path d="M52 26 L72 106 L32 106Z" fill="#6b3416"/>
  <circle cx="52" cy="34" r="17" fill="#f0c8a0"/><path d="M34 30 Q52 8 70 30 L70 22 Q52 4 34 22Z" fill="#2c1608"/>
  <circle cx="46" cy="34" r="2.8" fill="#1a0f0a"/><circle cx="58" cy="34" r="2.8" fill="#1a0f0a"/>
@@ -376,8 +379,8 @@ function cardHTML(inst,extra=""){
 /* ---------- cover ---------- */
 function showCover(){
  show("cover");updateTop();
- const fan=[["guillotine",-14,"left:26px;top:150px"],["inferno",-5,"left:118px;top:120px"],
-  ["phoenix",6,"right:118px;top:120px"],["masterwork",14,"right:26px;top:150px"]];
+ const fan=[["guillotine",-12,"left:40px;top:132px"],["inferno",-4,"left:140px;top:104px"],
+  ["phoenix",5,"right:140px;top:104px"],["masterwork",12,"right:40px;top:132px"]];
  $("cover").innerHTML=fan.map(([id,r,st])=>{const c=CARD[id];
   return `<div class="fancard ${id==="inferno"?"burning":""}" style="${st};transform:rotate(${r}deg)">
    <div class="fc-t">${c.name}</div><div class="fc-a">${c.glyph}</div>${c.text.replace(/<[^>]+>/g,"")}</div>`}).join("")+`
@@ -399,6 +402,7 @@ function availNodes(){
 }
 function showMap(){
  show("mapscr");updateTop();
+ $("mapsub").innerHTML=`Choose a room — 15 rooms deep, every path ends at <b style="color:#ffb347">${FOES[G.boss][0]}</b>. Glowing rooms are open. ⚔ battle · ☠ elite · ♨ rest · ◉ shop · ? event · ★ treasure`;
  const avail=availNodes(),W=1208,H=316;
  let lines="";
  const PX=r=>40+(r/14)*(W-80), PY=nd=>nd.x*H;
@@ -410,7 +414,7 @@ function showMap(){
   const isAvail=r===G.row+1&&avail.includes(c),isCur=r===G.row&&c===G.col;
   return `<div class="node ${nd.type==="boss"?"boss":""} ${isAvail?"avail":""} ${nd.done?"done":""} ${isCur?"cur":""}"
    style="left:${PX(r)/W*100}%;top:${nd.x*100}%" data-r="${r}" data-c="${c}" title="${nd.type}">${isCur?"✦":NODEICON[nd.type]}</div>
-   <div class="nlabel" style="left:${PX(r)/W*100}%;top:calc(${nd.x*100}% + ${nd.type==="boss"?34:25}px)">${nd.type==="boss"?"BOSS":nd.type}</div>`;
+   <div class="nlabel" style="left:${PX(r)/W*100}%;top:calc(${nd.x*100}% + ${nd.type==="boss"?34:25}px)">${nd.type==="boss"?"♛ BOSS":nd.type}</div>`;
  })).join("");
  document.querySelectorAll(".node.avail").forEach(el=>el.onclick=()=>{
   enterNode(+el.dataset.r,+el.dataset.c)});
@@ -661,7 +665,10 @@ function rewardPanel(gold){
  panel(`<h2 style="font-size:34px;letter-spacing:4px;color:#ffe9c4">VICTORY — THE PAGE IS YOURS</h2>
   <div class="sub" style="color:#d9b98c;font-style:italic">+${gold} gold${relicGain?` · relic found: <b style="color:#ffb347">${RELIC[relicGain].glyph} ${RELIC[relicGain].name}</b> — ${RELIC[relicGain].text}`:""} · choose 1 card for your deck (${G.deck.length} cards)</div>
   <div class="choices">${cards.map(id=>cardHTML({id,up:false})).join("")}</div>
-  <div style="margin-top:16px"><button class="ghostbtn" id="skipbtn">Skip — keep the deck lean</button></div>`);
+  <div style="margin:16px auto 0;max-width:920px;background:rgba(30,14,5,.82);border:1px solid #8a5322;border-radius:14px;padding:9px 18px;font-size:15.5px;color:#e8cfa4">
+   Floor <b style="color:#ffb347">${G.floor} / 15</b> · HP <b style="color:#ffb347">${G.hp}/${G.maxhp}</b> · ◉ <b style="color:#ffb347">${G.gold} gold</b> · deck <b style="color:#ffb347">${G.deck.length} cards</b> (${G.deck.filter(d=>d.up).length} rewritten +) · burned <b style="color:#ffb347">${G.stats.burned}</b> cards for Ash · relics: ${G.relics.map(id=>`<b style="color:#ffb347">${RELIC[id].glyph} ${RELIC[id].name}</b>`).join(" · ")}
+  </div>
+  <div style="margin-top:14px"><button class="ghostbtn" id="skipbtn">Skip — keep the deck lean</button></div>`);
  document.querySelectorAll("#panel .card").forEach((el,i)=>el.onclick=()=>{
   G.deck.push({id:cards[i],up:false});sfx.gold();
   toast(`Added <b>${CARD[cards[i]].name}</b> to your deck.`);showMap()});
@@ -811,7 +818,7 @@ function stageShot(name){
  if(name==="map"){G.row=5;G.col=1;G.floor=6;
   for(let r=0;r<=5;r++)G.map[r][Math.min(1,G.map[r].length-1)].done=true;
   showMap();return}
- if(name==="reward"){G.floor=6;B={elite:true};show("panel");rewardPanel(47);return}
+ if(name==="reward"){G.floor=6;G.stats.burned=9;G.stats.kills=7;B={elite:true};show("panel");rewardPanel(47);return}
  /* battle / hero cover: full fight, every required element in one frame */
  G.floor=6;startBattle(false,false);
  if(name==="hero"){
@@ -825,11 +832,16 @@ function stageShot(name){
  }
  B.hand=[{id:"inferno",up:false},{id:"phoenix",up:true},{id:"barricade",up:false},{id:"cinder",up:false},{id:"rewrite",up:false}];
  B.energy=3;B.ash=6;B.block=9;B.draw=B.draw.slice(0,9);B.discard=[{id:"ember",up:false},{id:"margin",up:false},{id:"kindle",up:false}];
- if(name==="hero"){B.sel=1;$("hint").style.right="625px"}
+ if(name==="hero"){B.sel=1;$("hint").style.right="640px";G.stats.burned=9}
  $("hint").innerHTML=name==="hero"
   ?`The badge above a foe is its <b>next move</b> — <b>burn</b> cards for <b>Ash</b>, spend ash to rewrite the fight.`
   :`The badge above a foe is its <b>next move</b> — burn cards for <b>Ash</b>, spend ash to rewrite the fight.`;
  renderBattle();
+ if(name==="hero"){
+  [["-14",986,132,"#ff6a3a"],["♨ BURN 4",1108,132,"#ff8a2a"],["+3 ASH",118,280,"#ffb347"]]
+   .forEach(([t,x,y,c])=>{const d=document.createElement("div");d.className="floaty still";
+    d.textContent=t;d.style.cssText=`left:${x}px;top:${y}px;color:${c}`;$("stage").appendChild(d)});
+ }
 }
 const q=new URLSearchParams(location.search);
 if(q.get("shot"))stageShot(q.get("shot"));
