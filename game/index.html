@@ -13,6 +13,11 @@ body{background:#0b0605;color:#f3e2c7;font-family:Georgia,'Times New Roman',seri
  radial-gradient(640px 300px at 82% 22%,rgba(255,80,25,.26),transparent 70%),
  radial-gradient(900px 220px at 50% 108%,rgba(255,110,20,.20),transparent 70%),
  repeating-linear-gradient(90deg,transparent 0 118px,rgba(0,0,0,.35) 118px 124px);pointer-events:none}
+#stage:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:5;background:
+ radial-gradient(560px 330px at 76% 34%,rgba(255,150,50,.20),transparent 68%),
+ radial-gradient(420px 280px at 12% 40%,rgba(255,120,30,.16),transparent 70%),
+ linear-gradient(180deg,transparent 62%,rgba(255,100,15,.10) 88%,rgba(0,0,0,.45)),
+ radial-gradient(120% 90% at 50% 45%,transparent 62%,rgba(0,0,0,.5))}
 .shelf{position:absolute;left:0;right:0;height:64px;top:34px;opacity:.5;pointer-events:none;
  background:repeating-linear-gradient(90deg,#3a1c0d 0 14px,#6b2d12 14px 20px,#2c150a 20px 34px,#7a3a16 34px 40px,#40200f 40px 58px,#55260f 58px 66px);border-bottom:6px solid #1c0d06;filter:blur(.4px)}
 .ember{position:absolute;border-radius:50%;background:#ffb347;box-shadow:0 0 8px 2px rgba(255,122,26,.8);animation:rise linear infinite;pointer-events:none}
@@ -42,15 +47,18 @@ button{font-family:inherit;cursor:pointer}
 .ascbtn.on{background:#c24e08;color:#fff;border-color:#ffcf87}
 .howto{position:absolute;bottom:10px;left:150px;right:150px;font-size:15px;color:#e0c294;background:rgba(26,12,4,.78);border:1px solid #6b3a17;border-radius:12px;padding:8px 16px;line-height:1.45}
 .howto b{color:#ffb347}
-.fancard{position:absolute;width:92px;height:132px;border-radius:9px;background:linear-gradient(160deg,#f7e3bc,#e8c98f);border:2px solid #8a5322;box-shadow:0 14px 30px rgba(0,0,0,.6);color:#3a1e08;padding:8px;font-size:12px}
+.fancard{position:absolute;width:96px;height:164px;border-radius:9px;background:linear-gradient(160deg,#f7e3bc,#e8c98f);border:2px solid #8a5322;box-shadow:0 14px 30px rgba(0,0,0,.6);color:#3a1e08;padding:8px;font-size:12px}
 .fancard .fc-t{font-weight:bold;font-size:13px;text-align:center}
-.fancard .fc-a{height:56px;margin:6px 0;border-radius:6px;background:radial-gradient(circle at 50% 80%,#ff8a2a,#7a2405 75%);display:flex;align-items:center;justify-content:center;font-size:30px;color:#ffe9c4}
+.fancard .fc-a{height:40px;margin:6px 0;border-radius:6px;background:radial-gradient(circle at 50% 80%,#ff8a2a,#7a2405 75%);display:flex;align-items:center;justify-content:center;font-size:30px;color:#ffe9c4}
 .fancard.burning{box-shadow:0 0 34px 6px rgba(255,110,10,.75),0 14px 30px rgba(0,0,0,.6)}
 /* ---------- battle ---------- */
 #battle{display:none}
-#foes{position:absolute;top:26px;right:30px;display:flex;gap:26px;align-items:flex-end}
+#foes{position:absolute;top:12px;z-index:18;right:30px;display:flex;gap:26px;align-items:flex-end}
 .foe{width:172px;text-align:center;position:relative;transition:transform .12s}
 .foe.targetable{cursor:pointer}
+.foe.targetable .art{filter:drop-shadow(0 0 14px rgba(255,90,20,.85)) drop-shadow(0 12px 12px rgba(0,0,0,.65))}
+.preview{position:absolute;left:50%;top:102px;transform:translateX(-50%) rotate(-3deg);z-index:19;background:#4a0d04;border:2px solid #ff5a3a;color:#ffd9c4;border-radius:12px;padding:1px 12px;font-size:14px;font-weight:bold;box-shadow:0 0 14px rgba(255,70,20,.6);white-space:nowrap}
+.preview b{color:#ff8a5a}
 .foe.targetable:hover{transform:scale(1.05)}
 .foe.hit{animation:shake .3s}
 @keyframes shake{25%{transform:translateX(-7px)}55%{transform:translateX(6px)}80%{transform:translateX(-3px)}}
@@ -66,23 +74,23 @@ button{font-family:inherit;cursor:pointer}
 .statusrow{display:flex;gap:4px;justify-content:center;margin-top:4px;min-height:20px}
 .st{font-size:13px;font-weight:bold;border-radius:10px;padding:2px 10px;background:#33150a;border:1px solid #8a5322;color:#ffd9a0}
 .st.bad{border-color:#ff6a3a;color:#ffb59a}.st.good{border-color:#7ac74f;color:#c9f0ae}
-#hero{position:absolute;left:44px;top:64px;width:204px;text-align:center}
-#hero .art{height:142px;display:flex;align-items:flex-end;justify-content:center;filter:drop-shadow(0 12px 12px rgba(0,0,0,.65))}
+#hero{position:absolute;left:44px;top:52px;width:204px;text-align:center}
+#hero .art{height:152px;display:flex;align-items:flex-end;justify-content:center;filter:drop-shadow(0 12px 12px rgba(0,0,0,.65))}
 #hero .nm{font-size:16px;letter-spacing:1px;color:#ffe1b0}
 #blockbadge{position:absolute;left:8px;top:44px;background:#173a56;border:2px solid #5aa7d6;color:#d6efff;border-radius:12px;padding:3px 10px;font-size:16px;font-weight:bold;display:none}
 #ashmeter{position:absolute;left:44px;top:306px;width:204px;text-align:center;font-size:15px;color:#ffd9a0;background:rgba(40,16,5,.8);border:1px solid #ff6a3a;border-radius:12px;padding:7px 10px}
 #ashmeter .bar{height:12px;background:#200a05;border:1px solid #ff6a3a;border-radius:7px;overflow:hidden;margin-top:3px}
 #ashmeter .fill{height:100%;background:linear-gradient(90deg,#ff3c0a,#ffb347);transition:width .3s}
-#hand{position:absolute;left:386px;right:216px;bottom:4px;height:188px;display:flex;justify-content:center;align-items:flex-end}
-.card{width:126px;height:178px;flex:none;margin:0 1px;border-radius:11px;background:linear-gradient(165deg,#f9e8c4,#ecd096 60%,#dfba7c);border:2px solid #7a451c;color:#381d07;position:relative;cursor:pointer;transition:transform .14s,box-shadow .14s;box-shadow:0 10px 22px rgba(0,0,0,.55);padding:7px 8px}
+#hand{position:absolute;left:386px;right:216px;bottom:6px;height:182px;display:flex;justify-content:center;align-items:flex-end}
+.card{width:128px;height:174px;flex:none;margin:0 1px;border-radius:11px;background:linear-gradient(165deg,#f9e8c4,#ecd096 60%,#dfba7c);border:2px solid #7a451c;color:#381d07;position:relative;cursor:pointer;transition:transform .14s,box-shadow .14s;box-shadow:0 10px 22px rgba(0,0,0,.55);padding:7px 8px}
 .card:hover{transform:translateY(-34px) scale(1.07);z-index:20;box-shadow:0 22px 36px rgba(0,0,0,.65),0 0 22px rgba(255,150,40,.55)}
-.card.sel{transform:translateY(-36px) scale(1.05);z-index:21;box-shadow:0 0 0 3px #ff8a2a,0 24px 38px rgba(0,0,0,.7)}
+.card.sel{transform:translateY(-30px) scale(1.05);z-index:21;box-shadow:0 0 0 3px #ff8a2a,0 24px 38px rgba(0,0,0,.7)}
 .card.unplayable{filter:grayscale(.75) brightness(.72)}
 .card .cost{position:absolute;top:-9px;left:-9px;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9b0,#e07b12 72%);border:2px solid #fff0cf;color:#3a1a02;font-weight:bold;font-size:18px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(0,0,0,.5);z-index:2}
 .card .ct{font-weight:bold;font-size:13.5px;text-align:center;line-height:1.12;min-height:33px;padding:0 4px 0 20px}
-.card .ca{height:58px;margin:4px 0;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:34px;color:#fff3da;text-shadow:0 2px 6px #000;border:1px solid rgba(90,50,10,.5)}
+.card .ca{height:42px;margin:4px 0;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:29px;color:#fff3da;text-shadow:0 2px 6px #000;border:1px solid rgba(90,50,10,.5)}
 .card .ctype{text-align:center;font-size:10.5px;letter-spacing:2px;color:#7a451c;text-transform:uppercase}
-.card .cx{font-size:13px;line-height:1.28;text-align:center;margin-top:3px}
+.card .cx{font-size:12.5px;line-height:1.24;text-align:center;margin-top:3px}
 .card .cx b{color:#b83a06}
 .card.r-uncommon{border-color:#2e7d9b;box-shadow:0 10px 22px rgba(0,0,0,.55),inset 0 0 0 2px #9fd4e8}
 .card.r-rare{border-color:#b8860b;box-shadow:0 10px 22px rgba(0,0,0,.55),0 0 16px rgba(255,190,40,.65),inset 0 0 0 2px #ffe28a}
@@ -112,6 +120,7 @@ button{font-family:inherit;cursor:pointer}
 @keyframes pulse{50%{box-shadow:0 0 28px rgba(255,150,40,1)}}
 .node.done{opacity:.42}.node.cur{border-color:#fff;box-shadow:0 0 0 3px #ff8a2a,0 0 20px rgba(255,150,40,.9)}
 .node.boss{width:62px;height:62px;margin:-31px 0 0 -31px;font-size:30px;border-color:#ff6a3a;background:radial-gradient(circle at 38% 30%,#8a2408,#2c0a04 75%)}
+.nlabel.you{color:#fff;background:#c24e08;border:1px solid #ffcf87;border-radius:9px;padding:1px 10px;z-index:4;white-space:nowrap}
 .nlabel{position:absolute;transform:translateX(-50%);font-size:12px;font-weight:bold;letter-spacing:1px;color:#e8cfa4;text-shadow:0 1px 3px #000;z-index:3;text-transform:uppercase}
 #panel .box{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);width:1060px;text-align:center}
 #panel .choices{display:flex;gap:26px;justify-content:center;margin-top:18px}
@@ -126,7 +135,7 @@ button{font-family:inherit;cursor:pointer}
 #deckgrid{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
 .minicard{width:104px;border:1px solid #8a5322;border-radius:7px;background:#f3dfb4;color:#381d07;font-size:11px;padding:5px 7px;line-height:1.3}
 .minicard b{font-size:12px}
-#mute{position:absolute;right:12px;top:40px;z-index:35}
+#mute{position:absolute;left:12px;top:40px;z-index:35;padding:4px 12px;font-size:13px}
 .endstats{font-size:18px;line-height:1.7;color:#f3d9ae}
 .endstats b{color:#ffb347}
 </style></head>
@@ -167,11 +176,12 @@ button{font-family:inherit;cursor:pointer}
 /* ================= ASHFALL ARCHIVE =================
    A roguelike deckbuilder: burn your own cards to gain ASH,
    spend ash on rewritten, stronger pages. 60 cards, 12 relics,
-   11 foe kinds, 3 bosses, a 15-row branching chart, 4 ascensions. */
+   8 foe kinds, 2 elites, 3 bosses, a 15-row branching chart, 4 ascensions,
+   exact damage previews on every targeted card. */
 const $=id=>document.getElementById(id);
 function fit(){const s=Math.min(innerWidth/1280,innerHeight/480);$("stage").style.transform=`scale(${s})`}
 addEventListener("resize",fit);fit();
-for(let i=0;i<26;i++){const e=document.createElement("div");e.className="ember";const z=2+Math.random()*4;
+for(let i=0;i<42;i++){const e=document.createElement("div");e.className="ember";const z=2+Math.random()*5;
  e.style.cssText=`left:${Math.random()*1280}px;bottom:-6px;width:${z}px;height:${z}px;animation-duration:${5+Math.random()*7}s;animation-delay:${-Math.random()*9}s`;$("stage").appendChild(e)}
 /* seeded rng */
 let seed=1;function srand(s){seed=s>>>0||1}
@@ -307,17 +317,26 @@ function foeArt(kind,hue,big){
   binder:`<rect x="12" y="14" width="80" height="86" rx="7" fill="${d}"/><rect x="22" y="24" width="60" height="66" fill="#f3e2c7"/><circle cx="42" cy="46" r="5" fill="#140a05"/><circle cx="62" cy="46" r="5" fill="#140a05"/><path d="M34 70 Q52 58 70 70" stroke="#b83a06" stroke-width="5" fill="none"/><path d="M12 14 L92 100 M92 14 L12 100" stroke="${c}" stroke-width="4" opacity=".55"/>`,
   archivist:`<path d="M52 4 L88 100 L16 100Z" fill="${d}"/><circle cx="52" cy="38" r="18" fill="${l}"/><circle cx="45" cy="38" r="4" fill="#ff3c0a"/><circle cx="59" cy="38" r="4" fill="#ff3c0a"/><path d="M28 84 Q52 70 76 84" stroke="#ffb347" stroke-width="6" fill="none"/>`,
  };
- return `<svg width="${s}" height="${s}" viewBox="0 0 104 104"><ellipse cx="52" cy="99" rx="40" ry="6" fill="rgba(0,0,0,.55)"/>${shapes[kind]||shapes.imp}</svg>`;
+ return `<svg width="${s}" height="${s}" viewBox="0 0 104 104"><circle cx="52" cy="52" r="47" fill="rgba(255,140,40,.08)"/><circle cx="52" cy="52" r="47" fill="none" stroke="rgba(255,170,80,.22)" stroke-width="1.5"/><ellipse cx="52" cy="99" rx="40" ry="6" fill="rgba(0,0,0,.55)"/>${shapes[kind]||shapes.imp}</svg>`;
 }
 function heroArt(){
- return `<svg width="140" height="148" viewBox="0 0 104 110">
- <path d="M52 26 L86 106 L18 106Z" fill="#4a2410"/><path d="M52 26 L72 106 L32 106Z" fill="#6b3416"/>
- <circle cx="52" cy="34" r="17" fill="#f0c8a0"/><path d="M34 30 Q52 8 70 30 L70 22 Q52 4 34 22Z" fill="#2c1608"/>
- <circle cx="46" cy="34" r="2.8" fill="#1a0f0a"/><circle cx="58" cy="34" r="2.8" fill="#1a0f0a"/>
- <path d="M70 62 L96 34" stroke="#ffb347" stroke-width="5" stroke-linecap="round"/>
- <path d="M96 22 Q106 36 96 44 Q86 36 96 22Z" fill="#ff7a1a"/>
- <rect x="18" y="66" width="30" height="38" rx="3" fill="#8a2408" transform="rotate(-10 33 85)"/>
- <rect x="22" y="70" width="22" height="30" fill="#f7e3bc" transform="rotate(-10 33 85)"/></svg>`;
+ return `<svg width="152" height="160" viewBox="0 0 104 110">
+ <circle cx="52" cy="54" r="49" fill="rgba(255,140,40,.14)"/>
+ <circle cx="52" cy="54" r="49" fill="none" stroke="rgba(255,170,80,.4)" stroke-width="1.5"/>
+ <ellipse cx="52" cy="105" rx="38" ry="5" fill="rgba(0,0,0,.55)"/>
+ <path d="M52 24 L88 106 L16 106Z" fill="#3d1c0c"/><path d="M52 24 L74 106 L30 106Z" fill="#6b3416"/>
+ <path d="M52 24 L62 106 L42 106Z" fill="#8a4a1e"/>
+ <path d="M36 44 Q52 56 68 44 L64 56 Q52 64 40 56Z" fill="#c24e08"/>
+ <circle cx="52" cy="33" r="16" fill="#f0c8a0"/>
+ <path d="M35 32 Q36 10 52 9 Q68 10 69 32 L63 20 Q52 14 41 20Z" fill="#241108"/>
+ <circle cx="46" cy="33" r="2.8" fill="#1a0f0a"/><circle cx="58" cy="33" r="2.8" fill="#1a0f0a"/>
+ <path d="M47 42 Q52 45 57 42" stroke="#8a4a2a" stroke-width="2" fill="none"/>
+ <path d="M68 64 L94 36" stroke="#ffb347" stroke-width="5" stroke-linecap="round"/>
+ <path d="M94 18 Q108 36 94 47 Q80 36 94 18Z" fill="#ff7a1a"/>
+ <path d="M94 28 Q101 38 94 44 Q87 38 94 28Z" fill="#ffd23a"/>
+ <rect x="14" y="64" width="32" height="40" rx="3" fill="#8a2408" transform="rotate(-10 30 84)"/>
+ <rect x="18" y="68" width="24" height="32" fill="#f7e3bc" transform="rotate(-10 30 84)"/>
+ <path d="M22 76 L38 73 M22 83 L38 80 M22 90 L34 88" stroke="#b83a06" stroke-width="2" transform="rotate(-10 30 84)"/></svg>`;
 }
 /* ---------- run state ---------- */
 let G=null,ascension=0;
@@ -386,7 +405,7 @@ function showCover(){
    <div class="fc-t">${c.name}</div><div class="fc-a">${c.glyph}</div>${c.text.replace(/<[^>]+>/g,"")}</div>`}).join("")+`
   <h1>ASHFALL <span>ARCHIVE</span></h1>
   <div class="tag">Burn your deck to rewrite the run.</div>
-  <div class="feats"><b>60 cards</b> · <b>12 relics</b> · <b>15-room</b> burning chart · <b>11 foe kinds</b> · <b>3 bosses</b> · <b>4 ascensions</b></div>
+  <div class="feats"><b>60 cards</b> · <b>12 relics</b> · <b>15-room</b> burning chart · <b>8 foes</b> · <b>2 elites</b> · <b>3 bosses</b> · <b>4 ascensions</b></div>
   <button class="bigbtn" id="playbtn">▶ &nbsp;ENTER THE STACKS</button>
   <div class="ascrow">Ascension ${[0,1,2,3].map(i=>`<button class="ascbtn ${ascension===i?"on":""}" data-asc="${i}">${["I","II","III","IV"][i]}</button>`).join("")}
    <span id="ascdesc">${["A fair fire.","Foes +15% HP.","Foes +30% HP, +1 damage.","Foes +45% HP, +2 damage. The Censor approves."][ascension]}</span></div>
@@ -414,7 +433,7 @@ function showMap(){
   const isAvail=r===G.row+1&&avail.includes(c),isCur=r===G.row&&c===G.col;
   return `<div class="node ${nd.type==="boss"?"boss":""} ${isAvail?"avail":""} ${nd.done?"done":""} ${isCur?"cur":""}"
    style="left:${PX(r)/W*100}%;top:${nd.x*100}%" data-r="${r}" data-c="${c}" title="${nd.type}">${isCur?"✦":NODEICON[nd.type]}</div>
-   <div class="nlabel" style="left:${PX(r)/W*100}%;top:calc(${nd.x*100}% + ${nd.type==="boss"?34:25}px)">${nd.type==="boss"?"♛ BOSS":nd.type}</div>`;
+   <div class="nlabel ${isCur?"you":""}" style="left:${PX(r)/W*100}%;top:calc(${nd.x*100}% + ${nd.type==="boss"?34:25}px)">${isCur?"▼ YOU ARE HERE":nd.type==="boss"?"♛ BOSS":nd.type}</div>`;
  })).join("");
  document.querySelectorAll(".node.avail").forEach(el=>el.onclick=()=>{
   enterNode(+el.dataset.r,+el.dataset.c)});
@@ -492,6 +511,18 @@ function statusHTML(o,isHero){
  if(o.weak>0)s+=`<span class="st bad">☁ ${o.weak} Weak</span>`;
  return s;
 }
+function previewLoss(inst,f){
+ const fx=CARD[inst.id].fx;let dmg=fx.dmg||0;
+ if(fx.ashDmg)dmg+=Math.min(B.ash,fx.ashDmg)*(fx.ashPer||2);
+ if(fx.lastword)dmg=B.ash*3;
+ if(!dmg)return 0;
+ let block=f.block,loss=0;
+ for(let h=0;h<(fx.hits||1);h++){
+  let d=dmg+B.str;if(f.vuln>0)d=Math.floor(d*1.5);
+  const blocked=Math.min(block,d);block-=blocked;loss+=d-blocked;
+ }
+ return loss;
+}
 function renderBattle(){
  updateTop();
  $("herohpfill").style.width=Math.max(0,G.hp/G.maxhp*100)+"%";
@@ -511,7 +542,8 @@ function renderBattle(){
    <div class="nm">${f.name}</div>
    <div class="hpbar"><div class="fill" style="width:${Math.max(0,f.hp/f.maxhp*100)}%"></div>
    <div class="txt">${Math.max(0,f.hp)} / ${f.maxhp} HP</div></div>
-   <div class="statusrow">${statusHTML(f)}</div></div>`}).join("");
+   <div class="statusrow">${statusHTML(f)}</div>${needTarget?(()=>{const loss=previewLoss(B.hand[B.sel],f);
+     return loss?`<div class="preview">−<b>${loss}</b> → ${Math.max(0,f.hp-loss)} HP${loss>=f.hp?" ☠ LETHAL":""}</div>`:""})():""}</div>`}).join("");
  document.querySelectorAll(".foe").forEach(el=>el.onclick=()=>{
   if(B.sel>=0)playCard(B.sel,+el.dataset.foe)});
  $("hand").innerHTML=B.hand.map((inst,i)=>{
@@ -529,7 +561,7 @@ function clickCard(i){
  if(cardCost(inst)>B.energy){toast("Not enough <b>Energy</b> — burn a card for Ash, or End Turn.");return}
  if(cardNeedsTarget(inst)&&B.foes.filter(f=>f.hp>0).length>1){
   B.sel=B.sel===i?-1:i;renderBattle();
-  if(B.sel>=0)$("hint").innerHTML=`Now click a <b>foe</b> to strike.`;return;
+  if(B.sel>=0)$("hint").innerHTML=`The red pill under each foe is the <b>exact damage</b> — click a foe to strike.`;return;
  }
  const t=B.foes.findIndex(f=>f.hp>0);playCard(i,t);
 }
@@ -834,11 +866,11 @@ function stageShot(name){
  B.energy=3;B.ash=6;B.block=9;B.draw=B.draw.slice(0,9);B.discard=[{id:"ember",up:false},{id:"margin",up:false},{id:"kindle",up:false}];
  if(name==="hero"){B.sel=1;$("hint").style.right="640px";G.stats.burned=9}
  $("hint").innerHTML=name==="hero"
-  ?`The badge above a foe is its <b>next move</b> — <b>burn</b> cards for <b>Ash</b>, spend ash to rewrite the fight.`
+  ?`Badge = foe's <b>next move</b>. <b>Burn</b> cards for <b>Ash</b> — red pill = exact damage preview.`
   :`The badge above a foe is its <b>next move</b> — burn cards for <b>Ash</b>, spend ash to rewrite the fight.`;
  renderBattle();
  if(name==="hero"){
-  [["-14",986,132,"#ff6a3a"],["♨ BURN 4",1108,132,"#ff8a2a"],["+3 ASH",118,280,"#ffb347"]]
+  [["+3 ASH",118,280,"#ffb347"]]
    .forEach(([t,x,y,c])=>{const d=document.createElement("div");d.className="floaty still";
     d.textContent=t;d.style.cssText=`left:${x}px;top:${y}px;color:${c}`;$("stage").appendChild(d)});
  }
